@@ -1,0 +1,44 @@
+:root {
+  --bg: #0b1020;        /* dark background */
+  --card: #121a36;      /* card surface */
+  --text: #e6e8ef;      /* text */
+  --muted: #aab2c5;     /* secondary text */
+  --space-1: .5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial; }
+
+.site-header, .site-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: var(--space-2) var(--space-3); background: #0e1430; border-bottom: 1px solid #26305a;
+}
+.site-footer { border-top: 1px solid #26305a; border-bottom: none; }
+
+nav a { color: var(--muted); margin-left: var(--space-2); text-decoration: none; }
+nav a:hover { color: var(--text); }
+
+.container { max-width: 1100px; margin: 0 auto; padding: var(--space-3); }
+
+.grid {
+  display: grid; gap: var(--space-2);
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+
+.card {
+  background: var(--card); border: 1px solid #26305a; border-radius: var(--radius);
+  padding: var(--space-2); box-shadow: 0 10px 30px rgba(0,0,0,.2);
+}
+.card h3 { margin: 0 0 var(--space-1) 0; }
+
+.badge { padding: .2rem .5rem; border-radius: 999px; font-size: .85rem; }
+.badge-low { background: #123d2b; color: #90f0c0; border: 1px solid #1e6f4c; }
+.badge-med { background: #3d2f12; color: #ffdd99; border: 1px solid #6f551e; }
+.badge-high { background: #3d1212; color: #ffb3b3; border: 1px solid #6f1e1e; }
+
+@media (max-width: 640px) {
+  .site-header { flex-direction: column; gap: var(--space-1); align-items: flex-start; }
+}

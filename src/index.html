@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WeatherOps Planner — Dashboard</title>
+  <link rel="stylesheet" href="../css/main.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>WeatherOps Planner</h1>
+    <nav>
+      <a href="./index.html">Dashboard</a>
+      <a href="./location.html">Location</a>
+      <a href="./settings.html">Settings</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section aria-labelledby="favorites-heading">
+      <h2 id="favorites-heading">Saved Locations</h2>
+      <div class="grid" id="location-list">
+        <article class="card">
+          <h3>Berlin, DE</h3>
+          <p>Next 7 days — Risk: <span class="badge badge-low">Low</span></p>
+        </article>
+        <article class="card">
+          <h3>Hamburg, DE</h3>
+          <p>Next 7 days — Risk: <span class="badge badge-med">Medium</span></p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">© WeatherOps</footer>
+  <script src="./js/app.js" defer></script>
+</body>
+</html>
