@@ -1,38 +1,83 @@
 <!doctype html>
 <html lang="en">
 <head>
+  
+  <meta name="theme-color" content="#0b1020" />
+  <meta name="author" content="Faisu" />
+  <meta property="og:title" content="WeatherOps Planner" />
+  <meta property="og:description" content="Plan operations by weather risk. Save locations, set thresholds, print plans." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="./assets/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>WeatherOps Planner — Dashboard</title>
+  <meta name="description" content="Plan daily operations by weather risk. Save locations, view 7-day forecasts and printable plans." />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="../css/main.css" />
 </head>
 <body>
-  <header class="site-header">
-    <h1>WeatherOps Planner</h1>
-    <nav>
-      <a href="./index.html">Dashboard</a>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" role="banner">
+    <h1 class="brand">WeatherOps Planner</h1>
+    <nav aria-label="Primary" class="primary-nav">
+      <a href="./index.html" aria-current="page">Dashboard</a>
       <a href="./location.html">Location</a>
       <a href="./settings.html">Settings</a>
     </nav>
   </header>
 
-  <main class="container">
-    <section aria-labelledby="favorites-heading">
-      <h2 id="favorites-heading">Saved Locations</h2>
-      <div class="grid" id="location-list">
-        <article class="card">
-          <h3>Berlin, DE</h3>
+  <main id="main" class="container">
+    <section aria-labelledby="search-heading" class="search-section">
+      <h2 id="search-heading">Add a location</h2>
+      <form id="search-form" role="search" aria-label="Search city">
+        <label for="q" class="visually-hidden">City name</label>
+        <input id="q" name="q" type="text" placeholder="Search city (e.g., Berlin)" autocomplete="off" />
+        <button type="submit">Search</button>
+      </form>
+      <div id="search-results" aria-live="polite" aria-atomic="true" class="results">
+        <!-- JS will render geocoding results here -->
+        <p class="muted">Search results will appear here.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="favorites-heading" class="favorites">
+      <div class="section-head">
+        <h2 id="favorites-heading">Saved locations</h2>
+        <button type="button" id="print-plan">Print daily plan</button>
+      </div>
+
+      <div class="grid auto" id="location-list">
+        <!-- Placeholder cards -->
+        <article class="card location-card" aria-labelledby="loc-berlin">
+          <header>
+            <h3 id="loc-berlin">Berlin, DE</h3>
+            <p class="meta">Timezone: Europe/Berlin</p>
+          </header>
           <p>Next 7 days — Risk: <span class="badge badge-low">Low</span></p>
+          <a href="./location.html" class="button-ghost">View details</a>
         </article>
-        <article class="card">
-          <h3>Hamburg, DE</h3>
+
+        <article class="card location-card" aria-labelledby="loc-hamburg">
+          <header>
+            <h3 id="loc-hamburg">Hamburg, DE</h3>
+            <p class="meta">Timezone: Europe/Berlin</p>
+          </header>
           <p>Next 7 days — Risk: <span class="badge badge-med">Medium</span></p>
+          <a href="./location.html" class="button-ghost">View details</a>
         </article>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">© WeatherOps</footer>
-  <script src="./js/app.js" defer></script>
+  <footer class="site-footer" role="contentinfo">
+    <small>© <span id="year"></span> WeatherOps</small>
+  </footer>
+
+  <script src="../js/api.js" defer></script>
+  <script src="../js/risk.js" defer></script>
+  <script src="../js/app.js" defer></script>
 </body>
 </html>

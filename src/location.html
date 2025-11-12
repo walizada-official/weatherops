@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WeatherOps — Location</title>
+  <meta name="description" content="Hourly and daily weather details for a saved location with operational risk." />
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../css/main.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <h1 class="brand">WeatherOps Planner</h1>
+    <nav aria-label="Primary" class="primary-nav">
+      <a href="./index.html">Dashboard</a>
+      <a href="./location.html" aria-current="page">Location</a>
+      <a href="./settings.html">Settings</a>
+    </nav>
+  </header>
+
+  <main id="main" class="container">
+    <header class="page-head">
+      <h2 id="loc-title">Berlin, DE</h2>
+      <p class="meta">Lat 52.52, Lon 13.41 · Europe/Berlin</p>
+    </header>
+
+    <section aria-labelledby="summary-heading" class="summary">
+      <h3 id="summary-heading">7-day summary</h3>
+      <div class="grid day-grid">
+        <!-- 7 day articles -->
+        <article class="card day-card">
+          <h4>Tue</h4>
+          <p>Risk: <span class="badge badge-low">Low</span></p>
+          <p>High 11°C · Wind 22 km/h · Rain 0.0 mm</p>
+          <button class="button-ghost" type="button">Add note</button>
+        </article>
+        <!-- Duplicate similar placeholders up to 7 cards if you like -->
+      </div>
+    </section>
+
+    <section aria-labelledby="hourly-heading" class="hourly">
+      <h3 id="hourly-heading">Hourly details (today)</h3>
+      <div id="hourly-chart" class="chart-placeholder" role="img" aria-label="Hourly temp, wind and precip chart">
+        <!-- Canvas or SVG later; placeholder for now -->
+        <p class="muted">Chart coming soon…</p>
+      </div>
+      <table class="data-table" aria-describedby="hourly-heading">
+        <thead>
+          <tr>
+            <th scope="col">Time</th>
+            <th scope="col">Temp</th>
+            <th scope="col">Wind</th>
+            <th scope="col">Precip</th>
+            <th scope="col">Risk</th>
+          </tr>
+        </thead>
+        <tbody id="hourly-rows">
+          <tr><td>08:00</td><td>8°C</td><td>15 km/h</td><td>0.0 mm</td><td><span class="badge badge-low">Low</span></td></tr>
+          <tr><td>11:00</td><td>10°C</td><td>20 km/h</td><td>0.3 mm</td><td><span class="badge badge-med">Med</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <aside aria-labelledby="notes-heading" class="notes">
+      <h3 id="notes-heading">Notes for team</h3>
+      <form id="note-form">
+        <label for="note-text" class="visually-hidden">Note</label>
+        <textarea id="note-text" rows="3" placeholder="E.g., delay crane ops if wind > 35 km/h"></textarea>
+        <button type="submit">Save note</button>
+      </form>
+      <ul id="note-list" class="note-list">
+        <li>Safety check at 07:30.</li>
+      </ul>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <small>© <span id="year"></span> WeatherOps</small>
+  </footer>
+
+  <script src="./js/app.js" defer></script>
+</body>
+</html>
